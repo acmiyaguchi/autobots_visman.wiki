@@ -2,14 +2,68 @@ I'm running through setting up a GCP instance with ROS and Gazebo configured.
 Gazebo is fairly hungry during simulations, so it's best to have a GPU available.
 Unfortunately, I'm going to be away from my desktop for some time, so I'll need to configure one in the cloud for my purposes.
 
-I create a new n1-standard-(4|8) instance with an nvidia-t4 on ubuntu 20.04.
-
-TODO:
+## TODO
 
 - figure out how to solve issues with the nvidia driver not being used by glmark2/gazebo
 - write up more instructions for how to configure a VM from scratch on this project
 - maybe build a packer image? ansible scripts? there should be in general an easy set of steps to get up and running, with a series of debugging steps to ensure that the environment works correctly.
 
+## Links
 
+- https://serverfault.com/questions/174003/how-can-opengl-graphics-be-displayed-remotely-using-vnc
 - https://github.com/VirtualGL/virtualgl/issues/108
 - https://virtualgl.org/Documentation/HeadlessNV
+- https://omar2cloud.github.io/rasp/x11vnc/
+- https://github.com/Syllo/nvtop
+- https://learn.linksprite.com/pcduino/linux-applications/how-to-change-the-password-of-x11vnc/
+- https://cloud.google.com/compute/docs/gpus/install-grid-drivers
+- https://forums.developer.nvidia.com/t/how-to-configure-x-server-to-work-headless-as-well-with-any-monitor-connected/30610/4
+- https://askubuntu.com/a/530073
+
+## instructions
+
+* Create a new 20.04 VM, with a n1-standard-4 and Tesla T4
+* Run `gcloud compute config-ssh`
+* Run as SSH host in vscode
+
+```bash
+# https://cloud.google.com/compute/docs/gpus/install-grid-drivers
+curl -O https://storage.googleapis.com/nvidia-drivers-us-public/GRID/vGPU15.0/NVIDIA-Linux-x86_64-525.60.13-grid.run
+sudo bash NVIDIA-Linux-x86_64-525.60.13-grid.run
+
+# locally, you might run the following instead
+# sudo apt install nvidia-driver-525 nvidia-dkms-525
+
+# choose lightdm as your default display manager
+sudo apt install xfce4 xfce4-goodies xorg
+
+sudo add-apt-repository ppa:flexiondotorg/nvtop
+
+sudo apt update
+sudo apt install nvtop htop
+sudo apt install x11vnc
+
+# configure nvidia xconfig
+sudo nvidia-xconfig -a --allow-empty-initial-configuration --virtual=1440x900
+
+# --use-display-device=None 
+
+# https://askubuntu.com/a/530073
+sudo systemctl restart lightdm
+
+# configure vnc password
+x11vnc -storepasswd
+
+# create a script to start the vnc session
+cat <<EOF > ~/start-vnc.sh
+#!/usr/bin/env bash
+x11vnc \
+  -rfbport 5901 \
+  -rfbauth ~/.vnc/passwd \
+  -display :0 \
+  -forever -bg -repeat -nowf \
+  -o ~/.vnc/x11vnc.log
+EOF
+
+chmod +x ~/start-vnc.sh
+```
