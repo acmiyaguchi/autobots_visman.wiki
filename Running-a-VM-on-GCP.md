@@ -43,27 +43,36 @@ sudo apt update
 sudo apt install nvtop htop
 sudo apt install x11vnc
 
+# configure vnc password
+x11vnc -storepasswd
+
 # configure nvidia xconfig
 sudo nvidia-xconfig -a --allow-empty-initial-configuration --virtual=1440x900
 
-# --use-display-device=None 
+# if you need to manually edit the xorg config
+# sudo vim /etc/X11/xorg.conf
 
 # https://askubuntu.com/a/530073
 sudo systemctl restart lightdm
 
-# configure vnc password
-x11vnc -storepasswd
-
 # create a script to start the vnc session
 cat <<EOF > ~/start-vnc.sh
 #!/usr/bin/env bash
-x11vnc \
-  -rfbport 5901 \
-  -rfbauth ~/.vnc/passwd \
-  -display :0 \
-  -forever -bg -repeat -nowf \
-  -o ~/.vnc/x11vnc.log
+xrandr -s 1440x900
+x11vnc -rfbauth ~/.vnc/passwd -display :0 -forever -bg -repeat -nowf -o ~/.vnc/x11vnc.log -rfbport 5901 -geometry 1440x900
 EOF
 
 chmod +x ~/start-vnc.sh
+
+# kill using `x11vnc -R stop`
+```
+
+The lightdm config is as follows:
+
+```
+# /etc/lightdm/lightdm.conf 
+[Seat:*]
+autologin-session=xfce
+autologin-user=acmiy
+autologin-user-timeout=0
 ```
