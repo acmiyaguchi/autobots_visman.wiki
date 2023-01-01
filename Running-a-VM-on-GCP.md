@@ -27,6 +27,8 @@ Unfortunately, I'm going to be away from my desktop for some time, so I'll need 
 * Run as SSH host in vscode
 
 ```bash
+sudo apt update
+
 # https://cloud.google.com/compute/docs/gpus/install-grid-drivers
 curl -O https://storage.googleapis.com/nvidia-drivers-us-public/GRID/vGPU15.0/NVIDIA-Linux-x86_64-525.60.13-grid.run
 sudo bash NVIDIA-Linux-x86_64-525.60.13-grid.run
@@ -39,9 +41,7 @@ sudo apt install xfce4 xfce4-goodies xorg
 
 sudo add-apt-repository ppa:flexiondotorg/nvtop
 
-sudo apt update
-sudo apt install nvtop htop
-sudo apt install x11vnc
+sudo apt install nvtop htop mesa-utils x11vnc
 
 # configure vnc password
 x11vnc -storepasswd
@@ -76,3 +76,11 @@ autologin-session=xfce
 autologin-user=acmiy
 autologin-user-timeout=0
 ```
+
+In vscode, forward `5901` and use a VNC client (like tightVNC) to connect to localhost:5901.
+
+Test out the GPU.
+Run `glxgears`.
+In a console, run `nvtop` or `nvidia-smi` and confirm GPU utilization.
+
+
