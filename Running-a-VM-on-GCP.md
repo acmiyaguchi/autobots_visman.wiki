@@ -4,7 +4,6 @@ Unfortunately, I'm going to be away from my desktop for some time, so I'll need 
 
 ## TODO
 
-- figure out how to solve issues with the nvidia driver not being used by glmark2/gazebo
 - write up more instructions for how to configure a VM from scratch on this project
 - maybe build a packer image? ansible scripts? there should be in general an easy set of steps to get up and running, with a series of debugging steps to ensure that the environment works correctly.
 
