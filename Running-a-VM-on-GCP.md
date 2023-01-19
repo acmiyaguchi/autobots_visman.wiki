@@ -81,3 +81,5 @@ In a console, run `nvtop` or `nvidia-smi` and confirm GPU utilization.
 - https://cloud.google.com/compute/docs/gpus/install-grid-drivers
 - https://forums.developer.nvidia.com/t/how-to-configure-x-server-to-work-headless-as-well-with-any-monitor-connected/30610/4
 - https://askubuntu.com/a/530073
+- https://juckins.net/dokuwiki/doku.php?id=disable_screen_blanking
+- https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank
