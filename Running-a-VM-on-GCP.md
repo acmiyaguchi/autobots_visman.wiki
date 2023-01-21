@@ -83,3 +83,5 @@ In a console, run `nvtop` or `nvidia-smi` and confirm GPU utilization.
 - https://askubuntu.com/a/530073
 - https://juckins.net/dokuwiki/doku.php?id=disable_screen_blanking
 - https://raspberrypi.stackexchange.com/questions/752/how-do-i-prevent-the-screen-from-going-blank
+- https://www.debugpoint.com/failed-to-start-lightdm/
+- https://stackoverflow.com/questions/43022843/nvidia-nvml-driver-library-version-mismatch
